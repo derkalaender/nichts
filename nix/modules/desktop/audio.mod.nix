@@ -10,7 +10,6 @@
         enable = true;
         support32Bit = true;
       };
-      jack.enable = true;
     };
 
     services.pipewire.wireplumber.extraConfig = {
