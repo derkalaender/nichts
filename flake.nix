@@ -65,6 +65,12 @@
         flake-parts.follows = "flake-parts";
       };
     };
+    # Pinned commit archive because git+https://codeberg.org/wvhulle/bootvine
+    # returns 504 on fetch. Bump the commit when updating.
+    bootvine = {
+      url = "https://codeberg.org/wvhulle/bootvine/archive/9478f1d8cacd2559ee7ce996f9a8a66780d06d50.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     comfyui-nix = {
       url = "github:utensils/comfyui-nix";
       inputs.flake-parts.follows = "flake-parts";

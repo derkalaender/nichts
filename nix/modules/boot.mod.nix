@@ -1,4 +1,4 @@
-{
+{ inputs, ... }: {
   nichts.modules.boot.nixos = {
     # Use limine by default
     boot.loader = {
@@ -21,6 +21,8 @@
   };
 
   nichts.modules.desktop-boot.nixos = { pkgs, ... }: {
+    imports = [ inputs.bootvine.nixosModules.default ];
+
     boot = {
       # Use latest kernel for better hardware support
       kernelPackages = pkgs.linuxPackages_latest;
@@ -28,16 +30,9 @@
       # Reduced wait time
       loader.timeout = 1;
 
-      # Graphical boot
-      plymouth = {
-        enable = true;
-        theme = "colorful_sliced";
-        themePackages = with pkgs; [
-          (adi1090x-plymouth-themes.override {
-            selected_themes = [ "colorful_sliced" ];
-          })
-        ];
-      };
+      # Keep kernel messages from before bootvine starts to errors.
+      consoleLogLevel = 3;
+
       loader.limine.extraConfig = ''
         quiet: yes
       '';
@@ -45,7 +40,6 @@
       # Less log output
       kernelParams = [
         "quiet"
-        "splash"
         "boot.shell_on_fail"
         "udev.log_priority=3"
         "rd.systemd.show_status=auto"
@@ -60,5 +54,8 @@
         "rxrpc"
       ];
     };
+
+    # Boot splash
+    services.bootvine.enable = true;
   };
 }
