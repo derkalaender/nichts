@@ -73,6 +73,9 @@
 
         boot.tmp.useTmpfs = true;
 
+        # Nuvoton NCT6687D Super-I/O sensors (fans, PWM, board temps)
+        boot.kernelModules = [ "nct6683" ];
+
         services.open-webui = {
           enable = false; # TODO: currently broken, see: https://github.com/NixOS/nixpkgs/issues/523304
         };
