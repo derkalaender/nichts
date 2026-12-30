@@ -7,7 +7,7 @@
   davinci-resolve-studio,
   ffmpeg-encoder-plugin,
   aac-encoder-plugin,
-  aac-fdk-encoder-plugin,
+  dvcp-aac,
 }:
 let
   wrapped = davinci-resolve-studio;
@@ -23,6 +23,7 @@ let
         ];
       }
       ''
+        import re
         import sys
 
         target = sys.argv[1]
@@ -36,10 +37,6 @@ let
           {
             "find":    "7411488B45C88B55FC895058B8000000",
             "replace": "EB11488B45C88B55FC895058B8000000"
-          },
-          {
-            "find":    "41B60184C00F84B000000048 85DB74084531F6E9A3000000".replace(" ", ""),
-            "replace": "41B60084C00F84B000000048 85DB74084531F6E9A3000000".replace(" ", "")
           }
         ]
 
@@ -51,6 +48,17 @@ let
           assert count > 0, f"pattern {p['find']} not found in {target}"
 
           data = data.replace(find_bytes, replace_bytes)
+
+        # 21.0.4 third pattern: change the conditional jump at offset 3 from
+        # 0x74 to 0x75, preserving the wildcard register bytes.
+        pattern = re.compile(
+          b"\x40\x84\xED\x74.\xBF\x16\x00\x00\x00\xBE.\x01\x00\x00\xE8",
+          re.DOTALL,
+        )
+        assert pattern.search(data), f"21.x pattern not found in {target}"
+        data = pattern.sub(
+          lambda m: m.group(0)[:3] + b"\x75" + m.group(0)[4:], data
+        )
 
         open(target, "wb").write(data)
         print(f"patched {target} successfully")
@@ -65,7 +73,7 @@ let
     paths = [
       ffmpeg-encoder-plugin
       aac-encoder-plugin
-      aac-fdk-encoder-plugin
+      dvcp-aac
     ];
   };
   patchedDavinci = symlinkJoin {

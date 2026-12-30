@@ -17,7 +17,7 @@
 }:
 stdenv.mkDerivation rec {
   pname = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
-  version = "20.3.2";
+  version = "21.0.4";
 
   nativeBuildInputs = [
     appimageTools.appimage-exec
@@ -35,13 +35,13 @@ stdenv.mkDerivation rec {
   src =
     runCommandLocal "${pname}-src.zip"
       rec {
-        outputHashMode = "recursive";
+        outputHashMode = "flat";
         outputHashAlgo = "sha256";
         outputHash =
           if studioVariant then
-            "sha256-wUrx/cMIyMI+sYi8n8xHH4Q7c0MSAoGbpI0E1NtzcXg="
+            "sha256-n7vF2RkHLV0TPpRdYOMVs9Ks83lnMuPayd07q7iwY8s="
           else
-            "sha256-q3/QFUFmTuToIhc+r9L5/DCqpRjbLfECVxhlburly7M=";
+            "sha256-0LvFvAmq7KppPiKyoDf0LajJhKXp8+H/d8fbaBMltQ8=";
 
         impureEnvVars = lib.fetchers.proxyImpureEnvVars;
 
@@ -131,7 +131,7 @@ stdenv.mkDerivation rec {
       test -e ${lib.escapeShellArg appimageName}
       appimage-exec.sh -x $out ${lib.escapeShellArg appimageName}
 
-      mkdir -p $out/{"Apple Immersive/Calibration",configs,DolbyVision,easyDCP,Extras,Fairlight,GPUCache,logs,Media,"Resolve Disk Database",.crashreport,.license,.LUT}
+      mkdir -p $out/{"Apple Immersive/Calibration",configs,DolbyVision,easyDCP,Extras,Fairlight,GPUCache,Immersive/Canon/STMap,logs,Media,"Resolve Disk Database",.crashreport,.license,.LUT}
 
       # Install udev rules for Blackmagic hardware (color panels, Speed Editor, Editor Keyboard)
       mkdir -p $out/lib/udev/rules.d
@@ -167,7 +167,6 @@ stdenv.mkDerivation rec {
         addDriverRunpath "$program"
       fi
     done
-    ln -s $out/libs/libcrypto.so.1.1 $out/libs/libcrypt.so.1
   '';
 
   desktopItems = [

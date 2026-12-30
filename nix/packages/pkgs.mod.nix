@@ -6,7 +6,6 @@
 let
   packages = system: pkgs: {
     aac-encoder-plugin = pkgs.callPackage ./davinci-resolve/aac-encoder-plugin.nix { };
-    aac-fdk-encoder-plugin = pkgs.callPackage ./davinci-resolve/aac-fdk-encoder-plugin.nix { };
     ffmpeg-encoder-plugin = pkgs.callPackage ./davinci-resolve/ffmpeg-encoder-plugin.nix { };
 
     davinci-resolve-unwrapped = pkgs.callPackage ./davinci-resolve/davinci-resolve-unwrapped.nix { };
@@ -19,6 +18,7 @@ let
       studioVariant = true;
     };
     davinci-patched = pkgs.callPackage ./davinci-resolve/davinci-patched.nix { };
+    dvcp-aac = pkgs.callPackage ./davinci-resolve/dvcp-aac.nix { };
 
     nuvio = pkgs.callPackage ./nuvio.nix { };
   };

@@ -19,7 +19,7 @@
   librsvg,
   libtool,
   libuuid,
-  libxcrypt,
+  libxcrypt-legacy,
   libxkbcommon,
   nspr,
   ocl-icd,
@@ -61,7 +61,7 @@ buildFHSEnv {
       librsvg
       libtool
       libuuid
-      libxcrypt # provides libcrypt.so.1
+      libxcrypt-legacy # provides libcrypt.so.1
       libxkbcommon
       nspr
       ocl-icd
