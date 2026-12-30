@@ -48,7 +48,7 @@ in
               vlc
               xpipe
               distrobox
-              # anki # TODO: Build failure
+              anki
               eduvpn-client
               # stremio-linux-shell
               rapidraw

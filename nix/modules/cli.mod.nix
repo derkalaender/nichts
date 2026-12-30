@@ -28,7 +28,7 @@ in
       rclone
       restic
       rsync
-      # croc # TODO: hash mismatch
+      croc
       gping
       speedtest-go
       iperf3
