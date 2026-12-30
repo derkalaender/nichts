@@ -44,7 +44,10 @@
         programs.wireshark.enable = true;
 
         environment.systemPackages = with pkgs; [
-          rquickshare
+          # TODO: re-enable once the newer-rustc build fix lands; see
+          # https://github.com/NixOS/nixpkgs/issues/607981 and
+          # https://github.com/NixOS/nixpkgs/pull/607987.
+          # rquickshare
           colord
           mergerfs
         ];
